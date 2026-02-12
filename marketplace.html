@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ahmad's Real Estate Game - Marketplace</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="bg-canvas" width="1400" height="900" aria-hidden="true"></canvas>
+
+    <div class="site-shell">
+      <aside class="glass sidebar">
+        <div class="brand-block">
+          <p class="eyebrow">Portfolio Control</p>
+          <h1>Ahmad's Real Estate Game</h1>
+          <p class="subtitle">Buy properties when you can afford them.</p>
+          <p id="offline-banner" class="offline-banner hidden"></p>
+        </div>
+
+        <nav class="side-nav" aria-label="Main sections">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="dashboard.html" class="nav-link">Dashboard</a>
+          <a href="marketplace.html" class="nav-link active">Marketplace</a>
+          <a href="portfolio.html" class="nav-link">Portfolio</a>
+          <a href="bank.html" class="nav-link">Bank</a>
+        </nav>
+
+        <div class="save-note glass">
+          <h3>Autosave</h3>
+          <p>Buying and filtering updates are persisted automatically.</p>
+          <button id="reset-data-btn" class="ghost-btn reset-btn" type="button">Reset Data</button>
+        </div>
+      </aside>
+
+      <main class="content-wrap">
+        <section class="stats-grid">
+          <article class="glass stat-card">
+            <p>Cash</p>
+            <h2 id="cash-value">$50,000</h2>
+          </article>
+          <article class="glass stat-card">
+            <p>Net Worth</p>
+            <h2 id="worth-value">$50,000</h2>
+          </article>
+          <article class="glass stat-card">
+            <p>Credit Score</p>
+            <h2 id="credit-value">640</h2>
+          </article>
+          <article class="glass stat-card">
+            <p>Total Debt</p>
+            <h2 id="debt-value">$0</h2>
+          </article>
+          <article class="glass stat-card">
+            <p>Owned Properties</p>
+            <h2 id="owned-value">0</h2>
+          </article>
+          <article class="glass stat-card">
+            <p>Net Income / sec</p>
+            <h2 id="income-value">$0</h2>
+          </article>
+          <article class="glass stat-card">
+            <p>Market Inventory</p>
+            <h2 id="inventory-value">10,000</h2>
+          </article>
+          <article class="glass stat-card">
+            <p>In-Game Time</p>
+            <h2 id="clock-value">Day 1, 00:00</h2>
+          </article>
+        </section>
+
+        <section class="glass panel controls-panel">
+          <h3>Marketplace Controls</h3>
+          <div class="controls-row">
+            <label>
+              Search
+              <input id="search-input" type="text" placeholder="City, country, property..." />
+            </label>
+            <label>
+              Country
+              <select id="country-filter"></select>
+            </label>
+            <label>
+              Sort
+              <select id="sort-filter">
+                <option value="roi-desc">Best ROI</option>
+                <option value="price-asc">Lowest Price</option>
+                <option value="price-desc">Highest Price</option>
+                <option value="income-desc">Highest Net Income / sec</option>
+              </select>
+            </label>
+            <label class="checkbox-wrap">
+              <input id="affordable-toggle" type="checkbox" />
+              Affordable only
+            </label>
+          </div>
+        </section>
+
+        <section class="glass panel">
+          <div class="panel-head">
+            <h3>Global Marketplace</h3>
+            <p id="market-count">Showing 10,000 properties</p>
+          </div>
+          <div id="market-list" class="card-grid"></div>
+        </section>
+
+        <section class="glass panel command-panel">
+          <div class="panel-head">
+            <h3>Command Center</h3>
+            <p><span id="watchlist-count">0</span> watchlist • <span id="achievement-count">0</span> achievements</p>
+          </div>
+          <div class="command-grid">
+            <article class="glass command-card">
+              <h4>Live Market Event</h4>
+              <p id="event-name">No active market event</p>
+              <p id="event-effect">Stand by for next regional catalyst.</p>
+              <p id="event-timer">Next in 00:00</p>
+            </article>
+            <article class="glass command-card">
+              <div class="panel-head">
+                <h4>Activity Feed</h4>
+                <button id="activity-clear-btn" class="ghost-btn mini-btn" type="button">Clear</button>
+              </div>
+              <ul id="activity-feed" class="activity-feed"></ul>
+            </article>
+            <article class="glass command-card">
+              <h4>Achievements</h4>
+              <ul id="achievement-list" class="achievement-list"></ul>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="market-card-template">
+      <article class="glass card market-card">
+        <div class="card-top">
+          <div>
+            <h4 class="property-name"></h4>
+            <p class="property-type"></p>
+          </div>
+          <span class="property-tag"></span>
+        </div>
+        <p class="property-location"></p>
+        <div class="property-metrics two-col">
+          <p>Price <strong class="property-price"></strong></p>
+          <p>Upfront Cost <strong class="property-upfront"></strong></p>
+          <p>Gross Rent/sec <strong class="property-gross"></strong></p>
+          <p>Operating Cost/sec <strong class="property-cost"></strong></p>
+          <p>Net Income/sec <strong class="property-income"></strong></p>
+          <p>ROI <strong class="property-roi"></strong></p>
+          <p>Risk <strong class="property-risk"></strong></p>
+        </div>
+        <p class="property-boost hidden"></p>
+        <div class="card-actions">
+          <button class="ghost-btn watch-btn" type="button">Watch</button>
+          <button class="glow-btn buy-btn" type="button">Buy Property</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="game.js"></script>
+  </body>
+</html>

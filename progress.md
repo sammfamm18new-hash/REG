@@ -1,0 +1,78 @@
+Original prompt: Make me a realestate game where you start with 50k and there are 300 different properties in the marketplace different cities and contries and more basically you buy property to make money per 10 minutes like 10k dorm room La, Cali x/s money or something like that make it high tech midnight theme glass ui liquid glass glass morphism
+
+## Progress log
+- Scaffolded complete game UI (`index.html`) with stats, marketplace controls, market list, and portfolio list.
+- Implemented midnight + liquid glass + glassmorphism styling (`styles.css`) with responsive layout.
+- Built simulation engine (`game.js`) with:
+  - Starting cash at `$50,000`
+  - Deterministic generation of 300 properties across many cities/countries
+  - Buy and sell loop
+  - Passive income every real 10 minutes
+  - Local persistence (cash, holdings, game time)
+  - Offline earnings on return based on elapsed time while away
+  - Visual offline earnings banner
+  - `window.render_game_to_text` and `window.advanceTime(ms)` hooks
+- Refactored into separate pages:
+  - `index.html` (home)
+  - `dashboard.html` (stats)
+  - `marketplace.html` (buy flow)
+  - `portfolio.html` (sell/manage flow)
+- Added `bank.html` with loan offers, active-loan management, and credit/debt overview.
+- Updated branding to `Ahmad's Real Estate Game`.
+- Expanded market/economy model to 1200 listings, $10k to $1B range, and Middle East coverage (including Palestine, Jordan, Saudi Arabia, UAE, and more).
+- Removed occupancy from formulas and UI; net income now uses `Gross Rent - Operating Cost`.
+- Hardened `game.js` to safely run on any page (guards for page-specific elements).
+- Switched to standard mode with 100% sell return (full upfront-cost return on sell).
+- Confirmed and reinforced offline earnings: payouts are every real 10 minutes, with offline catch-up and periodic autosave heartbeat for reliability.
+- Added bank system in `game.js`:
+  - Credit score (`300-850`) with tiered loan quality.
+  - Credit-based loan limit (better score => higher loan capacity).
+  - Credit-based interest rate (better score => lower interest).
+  - Loan offers (`Bridge`, `Growth`, `Expansion`) with different terms/rates.
+  - Active loans with auto repayment each 10-minute cycle and missed-payment penalties.
+  - Manual repayment actions (`Repay $50,000`, `Pay Off`) on the Bank page.
+  - Debt and credit score surfaced in global stats across pages.
+- Switched passive income from 10-minute lump sums to smaller per-second payouts:
+  - Property earnings now accrue every real second (`netIncome/600`).
+  - Offline catch-up now applies per-second ticks based on elapsed time.
+  - (Superseded in next update) loan processing was still on 10-minute cycles.
+  - UI labels updated to show `Net Income / sec` and per-second property metrics.
+- Updated loan servicing to true per-second payments:
+  - Loan due and interest are now computed and charged every real second (live + offline catch-up).
+  - Active loan records now track `termSeconds`/`remainingSeconds` with backward compatibility hydration from older saves.
+  - Bank page labels changed from `/10m` to `/sec` for loan rate and due.
+  - Credit score updates are now fractional internally, with rounded display.
+  - Cash/net worth/debt cards now display cents to make per-second changes visible.
+- Expanded marketplace scale and geography:
+  - Property count increased to `10,000`.
+  - Price range now spans `$10,000` to `$12,000,000,000`.
+  - City/country catalog expanded heavily across Middle East, Americas, Europe, Asia, Africa, and Oceania.
+  - Added a top-end `Legend` archetype (`National Infrastructure District`) for multi-billion listings.
+  - Updated all page inventory placeholders and home-page market scale copy to `10,000`.
+  - Optimized live tick UI updates to skip full market/portfolio re-renders every second (improves performance at 10k scale).
+- Marketplace lag optimization pass:
+  - Replaced full 10,000-card render with chunked incremental loading (`72` at a time) as users scroll.
+  - Added throttled scroll loading via `requestAnimationFrame`.
+  - Added debounced search input to avoid full re-filter/re-sort on every keystroke.
+  - Precomputed `searchText` on each property to speed query matching.
+  - Reduced expensive card visual effects (disabled per-card backdrop blur/overlay) and enabled `content-visibility` for heavy lists.
+- Added reset data flow:
+  - Added `Reset Data` button in the sidebar save/credit box on all pages.
+  - Reset action now requires typing `confirm` in a prompt before clearing local storage.
+  - If typed text is not `confirm`, reset is canceled and a message is shown.
+
+## TODO / next-agent notes
+- Playwright validation is currently blocked in this environment (`node`/`npx` not installed). Once Node is available, run `$WEB_GAME_CLIENT` and inspect screenshots + `render_game_to_text`.
+- Verify readability on smallest phone viewport and tweak if needed.
+- Validate no console warnings across longer runtime (60+ seconds).
+- Economy tuned to be easier:
+  - Increased property gross income generation by 40% (`INCOME_EASE_MULTIPLIER = 1.4`).
+  - Reduced closing-cost burden by 15% (`CLOSING_COST_EASE_MULTIPLIER = 0.85`).
+- High-tech polish + new gameplay systems:
+  - Added a new `Command Center` panel across pages with live event status, achievements, and activity feed.
+  - Added regional timed market events that temporarily boost income for matching regions.
+  - Added market watchlist toggles on marketplace cards.
+  - Added achievement unlock system tied to ownership, net worth, and credit milestones.
+  - Added persistent activity log with a clear button.
+  - Updated marketplace cards with live boost indicators and watch button state.
+  - Refined styling with stronger high-tech visual direction (enhanced gradients, command widgets, badges/actions).
